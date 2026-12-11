@@ -3,16 +3,31 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>New Tab</title>
+<title>Student Resources – Period 3</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{background:#000;color:#fff;font-family:'Segoe UI',system-ui,sans-serif;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:20px;user-select:none}
-h1{font-size:clamp(2.2rem,8vw,4rem);font-weight:900;letter-spacing:.12em;background:linear-gradient(90deg,#00c8ff,#7b2fff,#00c8ff);background-size:200%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:shimmer 3s linear infinite}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:#f5f5f5;color:#333;min-height:100vh}
+
+/* ── DECOY ── */
+#decoy{padding:40px 32px;max-width:860px;margin:0 auto}
+#decoy h1{font-size:1.5rem;font-weight:700;color:#1a1a2e;margin-bottom:4px}
+#decoy p.sub{font-size:.85rem;color:#888;margin-bottom:28px}
+.card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.card{background:#fff;border:1px solid #e0e0e0;border-radius:10px;padding:18px;cursor:pointer;transition:box-shadow .15s}
+.card:hover{box-shadow:0 2px 12px #0001}
+.card h3{font-size:.95rem;font-weight:600;margin-bottom:4px}
+.card p{font-size:.78rem;color:#888}
+#logo{font-size:1.1rem;font-weight:800;color:#1a1a2e;margin-bottom:28px;display:inline-block;cursor:default}
+#logo span{color:#6c63ff}
+
+/* ── LOADER ── */
+#loader{display:none;background:#000;min-height:100vh;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:20px}
+h1.brand{font-size:clamp(2.2rem,8vw,4rem);font-weight:900;letter-spacing:.12em;background:linear-gradient(90deg,#00c8ff,#7b2fff,#00c8ff);background-size:200%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:shimmer 3s linear infinite}
 @keyframes shimmer{0%{background-position:0%}100%{background-position:200%}}
 .badges{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 .badge{border:1.5px solid #7b2fff;color:#c084fc;font-size:.65rem;font-weight:700;letter-spacing:.12em;padding:5px 12px;border-radius:4px}
 .methods{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%;max-width:520px}
-.methods .bottom{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.bot-row{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .btn{background:#0d0d0d;border:1.5px solid #2a2a2a;border-radius:12px;color:#ccc;font-size:.85rem;font-weight:600;padding:14px 10px;cursor:pointer;transition:border-color .15s,color .15s,background .15s;text-align:center}
 .btn:hover{border-color:#7b2fff;color:#fff;background:#130d1f}
 .btn.active{border-color:#7b2fff;color:#fff;background:#130d1f;box-shadow:0 0 14px #7b2fff55}
@@ -21,25 +36,49 @@ h1{font-size:clamp(2.2rem,8vw,4rem);font-weight:900;letter-spacing:.12em;backgro
 </style>
 </head>
 <body>
-<h1>CUPCAKE HUB</h1>
-<div class="badges">
-  <div class="badge">DYNAMIC SOURCE</div>
-  <div class="badge">RANDOM LINK</div>
-  <div class="badge">WORKS EVERYWHERE</div>
-</div>
-<div class="methods">
-  <button class="btn" onclick="launch('direct')">Direct</button>
-  <button class="btn" onclick="launch('blank')">about:blank</button>
-  <button class="btn active" onclick="launch('blob')">Blob Tab</button>
-  <button class="btn" onclick="launch('data')">Data: URL</button>
-  <button class="btn" onclick="launch('js')">JS: URL</button>
-  <div class="bottom">
-    <button class="btn" onclick="launch('srcdoc')">about:srcdoc</button>
+
+<!-- DECOY PAGE -->
+<div id="decoy">
+  <div id="logo">study<span>hub</span></div>
+  <h1>Student Resources</h1>
+  <p class="sub">Quick links for class. Updated each period.</p>
+  <div class="card-grid">
+    <div class="card"><h3>Khan Academy</h3><p>Practice problems and video lessons for every subject.</p></div>
+    <div class="card"><h3>Quizlet</h3><p>Flashcards and study sets shared by your class.</p></div>
+    <div class="card"><h3>Google Classroom</h3><p>Assignments, announcements and due dates.</p></div>
+    <div class="card"><h3>Desmos</h3><p>Graphing calculator and activity builder.</p></div>
+    <div class="card"><h3>Newsela</h3><p>Current events articles at your reading level.</p></div>
+    <div class="card" id="tap-card"><h3>IXL</h3><p>Personalized math and ELA practice.</p></div>
   </div>
 </div>
-<div class="panic">PANIC TRIGGER: <span>CTRL+W</span> THEN <span>ENTER</span></div>
+
+<!-- REAL LOADER (hidden until unlocked) -->
+<div id="loader">
+  <h1 class="brand">CUPCAKE HUB</h1>
+  <div class="badges">
+    <div class="badge">DYNAMIC SOURCE</div>
+    <div class="badge">RANDOM LINK</div>
+    <div class="badge">WORKS EVERYWHERE</div>
+  </div>
+  <div class="methods">
+    <button class="btn" onclick="launch('direct')">Direct</button>
+    <button class="btn" onclick="launch('blank')">about:blank</button>
+    <button class="btn active" onclick="launch('blob')">Blob Tab</button>
+    <button class="btn" onclick="launch('data')">Data: URL</button>
+    <button class="btn" onclick="launch('js')">JS: URL</button>
+    <div class="bot-row">
+      <button class="btn" onclick="launch('srcdoc')">about:srcdoc</button>
+    </div>
+  </div>
+  <div class="panic">PANIC TRIGGER: <span>CTRL+W</span> THEN <span>ENTER</span></div>
+</div>
 
 <script>
+const SECRET_HASH = 'cupcake';   // cupcake.xo.je/#cupcake
+const SECRET_WORD = 'cupcake';   // type anywhere on decoy
+const TAP_TARGET  = 'tap-card'; // element id to click 5×
+const TAP_COUNT   = 5;
+
 const TARGET = 'https://cupcake.gg';
 const OWNER = 'reputing', REPO = 'proxy', BRANCH = 'main', FILE = 'payload.html';
 const MIRRORS = [
@@ -58,27 +97,69 @@ const MIRRORS = [
   `https://github.moeyy.xyz/https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/${FILE}`,
 ];
 
-// Prefetch payload in background
 let cachedHtml = null;
-(function prefetch() {
-  const race = MIRRORS.map(u => fetch(u).then(r => r.ok ? r.text() : Promise.reject()));
-  Promise.any(race).then(h => { cachedHtml = h; }).catch(() => {});
-})();
+let prefetchStarted = false;
 
-function getPayloadHtml() {
+function startPrefetch() {
+  if (prefetchStarted) return;
+  prefetchStarted = true;
+  Promise.any(MIRRORS.map(u => fetch(u).then(r => r.ok ? r.text() : Promise.reject())))
+    .then(h => { cachedHtml = h; }).catch(() => {});
+}
+
+function getPayload() {
   if (cachedHtml) return Promise.resolve(cachedHtml);
   let i = 0;
   return new Promise((res, rej) => {
     (function next() {
-      if (i >= MIRRORS.length) return rej('all mirrors failed');
+      if (i >= MIRRORS.length) return rej();
       fetch(MIRRORS[i++]).then(r => r.ok ? r.text() : Promise.reject()).then(res).catch(next);
     })();
   });
 }
 
-// Update active button visual
-document.querySelectorAll('.btn').forEach(b => b.addEventListener('click', function() {
-  document.querySelectorAll('.btn').forEach(x => x.classList.remove('active'));
+function unlock() {
+  // Strip hash from address bar immediately so nobody sees it
+  history.replaceState(null, '', location.pathname);
+  document.getElementById('decoy').style.display = 'none';
+  const loader = document.getElementById('loader');
+  loader.style.display = 'flex';
+  document.title = 'New Tab';
+  startPrefetch();
+}
+
+// ── METHOD 1: URL hash gate ──────────────────────────────────────────────────
+(function checkHash() {
+  const hash = location.hash.replace('#', '').toLowerCase().trim();
+  if (hash === SECRET_HASH) unlock();
+})();
+
+// ── METHOD 2: Secret word typed anywhere ────────────────────────────────────
+let typed = '';
+document.addEventListener('keydown', e => {
+  if (document.getElementById('loader').style.display === 'flex') return;
+  if (e.key.length === 1) typed += e.key.toLowerCase();
+  else typed = '';
+  if (typed.endsWith(SECRET_WORD)) unlock();
+  if (typed.length > 40) typed = typed.slice(-40);
+});
+
+// ── METHOD 3: Click pattern (tap target N times) ─────────────────────────────
+let tapCount = 0, tapTimer;
+const tapEl = document.getElementById(TAP_TARGET);
+if (tapEl) {
+  tapEl.addEventListener('click', () => {
+    if (document.getElementById('loader').style.display === 'flex') return;
+    tapCount++;
+    clearTimeout(tapTimer);
+    if (tapCount >= TAP_COUNT) { tapCount = 0; unlock(); return; }
+    tapTimer = setTimeout(() => { tapCount = 0; }, 2000);
+  });
+}
+
+// ── Launch methods ───────────────────────────────────────────────────────────
+document.querySelectorAll('#loader .btn').forEach(b => b.addEventListener('click', function() {
+  document.querySelectorAll('#loader .btn').forEach(x => x.classList.remove('active'));
   this.classList.add('active');
 }));
 
@@ -88,51 +169,41 @@ function launch(method) {
       window.open(TARGET, '_blank');
       break;
     case 'blank':
-      getPayloadHtml().then(html => {
+      getPayload().then(html => {
         const w = window.open('about:blank', '_blank');
-        if (!w) return alert('Allow popups, then try again.');
+        if (!w) return alert('Allow popups for this site, then try again.');
         w.document.open(); w.document.write(html); w.document.close();
       });
       break;
     case 'blob':
-      getPayloadHtml().then(html => {
-        const blob = new Blob([html], { type: 'text/html' });
-        const url = URL.createObjectURL(blob);
+      getPayload().then(html => {
+        const url = URL.createObjectURL(new Blob([html], { type: 'text/html' }));
         window.open(url, '_blank');
       });
       break;
     case 'data':
-      getPayloadHtml().then(html => {
-        const encoded = 'data:text/html;charset=utf-8,' + encodeURIComponent(html);
-        window.open(encoded, '_blank');
+      getPayload().then(html => {
+        window.open('data:text/html;charset=utf-8,' + encodeURIComponent(html), '_blank');
       });
       break;
     case 'js': {
       const html = `<html><body style="margin:0"><iframe src="${TARGET}" style="width:100%;height:100vh;border:none" allow="fullscreen *"></iframe></body></html>`;
-      const encoded = encodeURIComponent(html);
-      const url = `javascript:void(document.open("text/html","replace"),document.write(decodeURIComponent("${encoded}")),document.close())`;
-      const a = Object.assign(document.createElement('a'), { href: url, target: '_blank' });
+      const a = Object.assign(document.createElement('a'), {
+        href: `javascript:void(document.open("text/html","replace"),document.write(decodeURIComponent("${encodeURIComponent(html)}")),document.close())`,
+        target: '_blank'
+      });
       document.body.appendChild(a); a.click(); document.body.removeChild(a);
       break;
     }
     case 'srcdoc': {
-      const html = `<html><body style="margin:0"><iframe src="${TARGET}" style="width:100%;height:100vh;border:none" allow="fullscreen *"></iframe></body></html>`;
       const iframe = document.createElement('iframe');
-      iframe.srcdoc = html;
+      iframe.srcdoc = `<html><body style="margin:0"><iframe src="${TARGET}" style="width:100%;height:100vh;border:none" allow="fullscreen *"></iframe></body></html>`;
       iframe.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;border:none;z-index:99999';
       document.body.appendChild(iframe);
       break;
     }
   }
 }
-
-// Panic: Ctrl+W queues close — pressing Enter after cancels the close dialog and stays on page
-// Can't prevent Ctrl+W in modern browsers (by design), but hint is for teacher-sees-you moment
-document.addEventListener('keydown', e => {
-  if ((e.ctrlKey || e.metaKey) && e.key === 'w') {
-    // browser handles the actual close; hint is cosmetic guidance
-  }
-});
 </script>
 </body>
 </html>
