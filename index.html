@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Tab</title>
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+        }
+
+        iframe {
+            width: 100%;
+            height: 100vh;
+            border: none;
+            overflow: hidden;
+        }
+
+        iframe body {
+            margin: 0;
+            padding: 0;
+        }
+    </style>
+</head>
+<body>
+    <div id="github-content"></div>
+
+    <script>
+        const OWNER = 'HyperZTeam456';
+        const REPO = 'hyperzhub';
+        const BRANCH = 'main';
+        const FILE = 'index.html';
+
+        const mirrors = [
+            `https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/${FILE}`,
+            `https://cdn.jsdelivr.net/gh/${OWNER}/${REPO}@${BRANCH}/${FILE}`,
+            `https://gcore.jsdelivr.net/gh/${OWNER}/${REPO}@${BRANCH}/${FILE}`,
+            `https://fastly.jsdelivr.net/gh/${OWNER}/${REPO}@${BRANCH}/${FILE}`,
+            `https://testingcf.jsdelivr.net/gh/${OWNER}/${REPO}@${BRANCH}/${FILE}`,
+            `https://jsd.cdn.zzko.cn/gh/${OWNER}/${REPO}@${BRANCH}/${FILE}`,
+            `https://cdn.jsdmirror.com/gh/${OWNER}/${REPO}@${BRANCH}/${FILE}`,
+            `https://cdn.jsdelivr.ren/gh/${OWNER}/${REPO}@${BRANCH}/${FILE}`,
+            `https://jsd.onmicrosoft.cn/gh/${OWNER}/${REPO}@${BRANCH}/${FILE}`,
+            `https://ghproxy.com/https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/${FILE}`,
+            `https://ghproxy.net/https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/${FILE}`,
+            `https://mirror.ghproxy.com/https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/${FILE}`,
+            `https://github.moeyy.xyz/https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/${FILE}`,
+            `https://ghps.cc/https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/${FILE}`,
+            `https://slink.ltd/https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/${FILE}`,
+            `https://hub.nuaa.cf/${OWNER}/${REPO}/raw/${BRANCH}/${FILE}`,
+            `https://hub.yzuu.cf/${OWNER}/${REPO}/raw/${BRANCH}/${FILE}`,
+            `https://raw.gitclone.com/${OWNER}/${REPO}/raw/${BRANCH}/${FILE}`,
+            `https://raw.sevencdn.com/${OWNER}/${REPO}/raw/${BRANCH}/${FILE}`,
+            `https://kkgithub.com/${OWNER}/${REPO}/raw/${BRANCH}/${FILE}`,
+            `https://gh.rawdl.ir/${OWNER}/${REPO}/${BRANCH}/${FILE}`,
+            `https://raw.cdn.biliapi.net/${OWNER}/${REPO}/${BRANCH}/${FILE}`,
+            `https://ghproxy.jp/https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/${FILE}`,
+            `https://ghproxy.kr/https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/${FILE}`,
+            `https://quantil.jsdelivr.net/gh/${OWNER}/${REPO}@${BRANCH}/${FILE}`,
+            `https://originfastly.jsdelivr.net/gh/${OWNER}/${REPO}@${BRANCH}/${FILE}`,
+            `https://cdn.jsdelivr.us/gh/${OWNER}/${REPO}@${BRANCH}/${FILE}`,
+            `https://jsdelivr.b-cdn.net/gh/${OWNER}/${REPO}@${BRANCH}/${FILE}`,
+            `https://jsdelivr.codeqihan.com/gh/${OWNER}/${REPO}@${BRANCH}/${FILE}`,
+            `https://jsd.proxy.aks.moe/gh/${OWNER}/${REPO}@${BRANCH}/${FILE}`,
+            `https://cdn.jsdmirror.cn/gh/${OWNER}/${REPO}@${BRANCH}/${FILE}`,
+            `https://cdn.onmicrosoft.cn/gh/${OWNER}/${REPO}@${BRANCH}/${FILE}`,
+            `https://jsd.nmmsl.top/gh/${OWNER}/${REPO}@${BRANCH}/${FILE}`,
+            `https://jsd.duolaa.top/gh/${OWNER}/${REPO}@${BRANCH}/${FILE}`,
+            `https://cdn.bili33.top/gh/${OWNER}/${REPO}@${BRANCH}/${FILE}`,
+            `https://jsdelivr.qaq.qa/gh/${OWNER}/${REPO}@${BRANCH}/${FILE}`,
+            `https://jsdelivr.aby.pub/gh/${OWNER}/${REPO}@${BRANCH}/${FILE}`,
+            `https://jsdelivr.topthink.com/gh/${OWNER}/${REPO}@${BRANCH}/${FILE}`,
+            `https://jsd.yizex.cn/gh/${OWNER}/${REPO}@${BRANCH}/${FILE}`,
+            `https://code.webcache.cn/gh/${OWNER}/${REPO}@${BRANCH}/${FILE}`,
+            `https://esm.sh/gh/${OWNER}/${REPO}@${BRANCH}/${FILE}`,
+            `https://cdn.esm.sh/gh/${OWNER}/${REPO}@${BRANCH}/${FILE}`,
+            `https://raw.esm.sh/gh/${OWNER}/${REPO}@${BRANCH}/${FILE}`,
+            `https://cdn.statically.io/gh/${OWNER}/${REPO}/${BRANCH}/${FILE}`,
+            `https://cdn.staticdelivr.com/gh/${OWNER}/${REPO}@${BRANCH}/${FILE}`,
+            `https://cdn.jsdelivr.net.cn/gh/${OWNER}/${REPO}@${BRANCH}/${FILE}`,
+            `https://jsdelivr.cdn.net/gh/${OWNER}/${REPO}@${BRANCH}/${FILE}`,
+            `https://jsd-proxy.ygxz.in/gh/${OWNER}/${REPO}/${BRANCH}/${FILE}`,
+            `https://raw.githack.com/${OWNER}/${REPO}/${BRANCH}/${FILE}`,
+            `https://rawcdn.githack.com/${OWNER}/${REPO}/${BRANCH}/${FILE}`,
+            `https://cdn.jsdelivr.ren/gh/${OWNER}/${REPO}@${BRANCH}/${FILE}`
+        ];
+
+        async function fetchAndEmbedHTML(index) {
+            if (index >= mirrors.length) {
+                console.error('all mirrors failed bruh 💀');
+                return;
+            }
+
+            try {
+                const response = await fetch(mirrors[index]);
+
+                if (!response.ok) {
+                    throw new Error('Failed to fetch the HTML file');
+                }
+
+                const htmlContent = await response.text();
+
+                const iframe = document.createElement('iframe');
+                iframe.style.width = '100%';
+                iframe.style.height = '100vh';
+                iframe.style.border = 'none';
+                iframe.style.overflow = 'hidden';
+
+                iframe.srcdoc = htmlContent;
+
+                document.getElementById('github-content').appendChild(iframe);
+                console.log(`loaded via mirror ${index + 1} gng ✌️`);
+
+            } catch (error) {
+                console.error(`mirror ${index + 1} failed:`, error);
+                fetchAndEmbedHTML(index + 1);
+            }
+        }
+
+        fetchAndEmbedHTML(0);
+    </script>
+</body>
+</html>
