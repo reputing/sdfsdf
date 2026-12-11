@@ -1,6 +1,27 @@
 // Reverse proxy: cupcake.xo.je → b.cupcake.gg
-// Linewize sees xo.je, never the actual proxy hostname
+// Rewrites all cupcake.gg / b.cupcake.gg references in responses to cupcake.xo.je
+// so the client never makes direct requests to cupcake.gg
 const UPSTREAM = "https://b.cupcake.gg";
+const OWN_HOST = "cupcake.xo.je";
+
+// Content types worth rewriting (text-based)
+const REWRITE_TYPES = ["text/html", "text/javascript", "application/javascript",
+  "application/json", "text/css", "text/plain"];
+
+function shouldRewrite(contentType) {
+  if (!contentType) return false;
+  return REWRITE_TYPES.some(t => contentType.includes(t));
+}
+
+async function rewriteBody(text) {
+  return text
+    .replace(/https?:\/\/b\.cupcake\.gg/g, `https://${OWN_HOST}`)
+    .replace(/https?:\/\/cupcake\.gg/g, `https://${OWN_HOST}`)
+    .replace(/\/\/b\.cupcake\.gg/g, `//${OWN_HOST}`)
+    .replace(/\/\/cupcake\.gg/g, `//${OWN_HOST}`)
+    .replace(/"b\.cupcake\.gg"/g, `"${OWN_HOST}"`)
+    .replace(/"cupcake\.gg"/g, `"${OWN_HOST}"`);
+}
 
 export async function onRequest(ctx) {
   const url = new URL(ctx.request.url);
@@ -22,7 +43,6 @@ export async function onRequest(ctx) {
     headers: (() => {
       const h = new Headers(ctx.request.headers);
       h.set("host", "b.cupcake.gg");
-      // strip cf headers that expose the real client
       h.delete("cf-connecting-ip");
       h.delete("cf-ipcountry");
       h.delete("cf-ray");
@@ -40,6 +60,14 @@ export async function onRequest(ctx) {
   // Allow framing from blob: origins
   headers.delete("x-frame-options");
   headers.set("access-control-allow-origin", "*");
+
+  const contentType = headers.get("content-type") || "";
+  if (shouldRewrite(contentType)) {
+    const text = await res.text();
+    const rewritten = await rewriteBody(text);
+    headers.set("content-length", new TextEncoder().encode(rewritten).length.toString());
+    return new Response(rewritten, { status: res.status, headers });
+  }
 
   return new Response(res.body, { status: res.status, headers });
 }
