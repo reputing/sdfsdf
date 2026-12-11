@@ -74,6 +74,37 @@ h1.brand{font-size:clamp(2.2rem,8vw,4rem);font-weight:900;letter-spacing:.12em;b
 </div>
 
 <script>
+// Service Worker proxy: intercepts fetches on this origin, routes to b.cupcake.gg
+// Registers inline via blob — no extra file needed
+(function(){
+  if (!('serviceWorker' in navigator)) return;
+  const SW = `
+const UPSTREAM = 'https://b.cupcake.gg';
+self.addEventListener('fetch', e => {
+  const url = new URL(e.request.url);
+  if (url.pathname === '/' || url.pathname === '/index.html') return;
+  const target = new Request(UPSTREAM + url.pathname + url.search, {
+    method: e.request.method,
+    headers: (() => { const h = new Headers(e.request.headers); h.set('host','b.cupcake.gg'); return h; })(),
+    body: ['GET','HEAD'].includes(e.request.method) ? undefined : e.request.body,
+    redirect: 'follow'
+  });
+  e.respondWith(
+    fetch(target).then(r => {
+      const h = new Headers(r.headers);
+      h.delete('x-frame-options');
+      h.set('access-control-allow-origin','*');
+      return new Response(r.body, {status: r.status, headers: h});
+    })
+  );
+});
+`;
+  const blob = new Blob([SW], {type: 'text/javascript'});
+  navigator.serviceWorker.register(URL.createObjectURL(blob), {scope: '/'})
+    .catch(() => {}); // silent fail — proxy still works via Pages Function if deployed
+})();
+</script>
+<script>
 const SECRET_HASH = 'cupcake';   // cupcake.xo.je/#cupcake
 const SECRET_WORD = 'cupcake';   // type anywhere on decoy
 const TAP_TARGET  = 'tap-card'; // element id to click 5×
