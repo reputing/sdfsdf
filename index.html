@@ -1,125 +1,138 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>New Tab</title>
-    <style>
-        body, html {
-            margin: 0;
-            padding: 0;
-            height: 100%;
-        }
-
-        iframe {
-            width: 100%;
-            height: 100vh;
-            border: none;
-            overflow: hidden;
-        }
-
-        iframe body {
-            margin: 0;
-            padding: 0;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>New Tab</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#000;color:#fff;font-family:'Segoe UI',system-ui,sans-serif;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:20px;user-select:none}
+h1{font-size:clamp(2.2rem,8vw,4rem);font-weight:900;letter-spacing:.12em;background:linear-gradient(90deg,#00c8ff,#7b2fff,#00c8ff);background-size:200%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:shimmer 3s linear infinite}
+@keyframes shimmer{0%{background-position:0%}100%{background-position:200%}}
+.badges{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.badge{border:1.5px solid #7b2fff;color:#c084fc;font-size:.65rem;font-weight:700;letter-spacing:.12em;padding:5px 12px;border-radius:4px}
+.methods{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%;max-width:520px}
+.methods .bottom{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.btn{background:#0d0d0d;border:1.5px solid #2a2a2a;border-radius:12px;color:#ccc;font-size:.85rem;font-weight:600;padding:14px 10px;cursor:pointer;transition:border-color .15s,color .15s,background .15s;text-align:center}
+.btn:hover{border-color:#7b2fff;color:#fff;background:#130d1f}
+.btn.active{border-color:#7b2fff;color:#fff;background:#130d1f;box-shadow:0 0 14px #7b2fff55}
+.panic{font-size:.6rem;letter-spacing:.1em;color:#444;text-transform:uppercase}
+.panic span{color:#666}
+</style>
 </head>
 <body>
-    <div id="github-content"></div>
+<h1>CUPCAKE HUB</h1>
+<div class="badges">
+  <div class="badge">DYNAMIC SOURCE</div>
+  <div class="badge">RANDOM LINK</div>
+  <div class="badge">WORKS EVERYWHERE</div>
+</div>
+<div class="methods">
+  <button class="btn" onclick="launch('direct')">Direct</button>
+  <button class="btn" onclick="launch('blank')">about:blank</button>
+  <button class="btn active" onclick="launch('blob')">Blob Tab</button>
+  <button class="btn" onclick="launch('data')">Data: URL</button>
+  <button class="btn" onclick="launch('js')">JS: URL</button>
+  <div class="bottom">
+    <button class="btn" onclick="launch('srcdoc')">about:srcdoc</button>
+  </div>
+</div>
+<div class="panic">PANIC TRIGGER: <span>CTRL+W</span> THEN <span>ENTER</span></div>
 
-    <script>
-        const OWNER = 'HyperZTeam456';
-        const REPO = 'hyperzhub';
-        const BRANCH = 'main';
-        const FILE = 'index.html';
+<script>
+const TARGET = 'https://cupcake.gg';
+const OWNER = 'reputing', REPO = 'proxy', BRANCH = 'main', FILE = 'payload.html';
+const MIRRORS = [
+  `https://cdn.jsdelivr.net/gh/${OWNER}/${REPO}@${BRANCH}/${FILE}`,
+  `https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/${FILE}`,
+  `https://gcore.jsdelivr.net/gh/${OWNER}/${REPO}@${BRANCH}/${FILE}`,
+  `https://fastly.jsdelivr.net/gh/${OWNER}/${REPO}@${BRANCH}/${FILE}`,
+  `https://testingcf.jsdelivr.net/gh/${OWNER}/${REPO}@${BRANCH}/${FILE}`,
+  `https://quantil.jsdelivr.net/gh/${OWNER}/${REPO}@${BRANCH}/${FILE}`,
+  `https://originfastly.jsdelivr.net/gh/${OWNER}/${REPO}@${BRANCH}/${FILE}`,
+  `https://cdn.jsdelivr.us/gh/${OWNER}/${REPO}@${BRANCH}/${FILE}`,
+  `https://jsdelivr.b-cdn.net/gh/${OWNER}/${REPO}@${BRANCH}/${FILE}`,
+  `https://ghproxy.com/https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/${FILE}`,
+  `https://ghproxy.net/https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/${FILE}`,
+  `https://mirror.ghproxy.com/https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/${FILE}`,
+  `https://github.moeyy.xyz/https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/${FILE}`,
+];
 
-        const mirrors = [
-            `https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/${FILE}`,
-            `https://cdn.jsdelivr.net/gh/${OWNER}/${REPO}@${BRANCH}/${FILE}`,
-            `https://gcore.jsdelivr.net/gh/${OWNER}/${REPO}@${BRANCH}/${FILE}`,
-            `https://fastly.jsdelivr.net/gh/${OWNER}/${REPO}@${BRANCH}/${FILE}`,
-            `https://testingcf.jsdelivr.net/gh/${OWNER}/${REPO}@${BRANCH}/${FILE}`,
-            `https://jsd.cdn.zzko.cn/gh/${OWNER}/${REPO}@${BRANCH}/${FILE}`,
-            `https://cdn.jsdmirror.com/gh/${OWNER}/${REPO}@${BRANCH}/${FILE}`,
-            `https://cdn.jsdelivr.ren/gh/${OWNER}/${REPO}@${BRANCH}/${FILE}`,
-            `https://jsd.onmicrosoft.cn/gh/${OWNER}/${REPO}@${BRANCH}/${FILE}`,
-            `https://ghproxy.com/https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/${FILE}`,
-            `https://ghproxy.net/https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/${FILE}`,
-            `https://mirror.ghproxy.com/https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/${FILE}`,
-            `https://github.moeyy.xyz/https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/${FILE}`,
-            `https://ghps.cc/https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/${FILE}`,
-            `https://slink.ltd/https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/${FILE}`,
-            `https://hub.nuaa.cf/${OWNER}/${REPO}/raw/${BRANCH}/${FILE}`,
-            `https://hub.yzuu.cf/${OWNER}/${REPO}/raw/${BRANCH}/${FILE}`,
-            `https://raw.gitclone.com/${OWNER}/${REPO}/raw/${BRANCH}/${FILE}`,
-            `https://raw.sevencdn.com/${OWNER}/${REPO}/raw/${BRANCH}/${FILE}`,
-            `https://kkgithub.com/${OWNER}/${REPO}/raw/${BRANCH}/${FILE}`,
-            `https://gh.rawdl.ir/${OWNER}/${REPO}/${BRANCH}/${FILE}`,
-            `https://raw.cdn.biliapi.net/${OWNER}/${REPO}/${BRANCH}/${FILE}`,
-            `https://ghproxy.jp/https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/${FILE}`,
-            `https://ghproxy.kr/https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/${FILE}`,
-            `https://quantil.jsdelivr.net/gh/${OWNER}/${REPO}@${BRANCH}/${FILE}`,
-            `https://originfastly.jsdelivr.net/gh/${OWNER}/${REPO}@${BRANCH}/${FILE}`,
-            `https://cdn.jsdelivr.us/gh/${OWNER}/${REPO}@${BRANCH}/${FILE}`,
-            `https://jsdelivr.b-cdn.net/gh/${OWNER}/${REPO}@${BRANCH}/${FILE}`,
-            `https://jsdelivr.codeqihan.com/gh/${OWNER}/${REPO}@${BRANCH}/${FILE}`,
-            `https://jsd.proxy.aks.moe/gh/${OWNER}/${REPO}@${BRANCH}/${FILE}`,
-            `https://cdn.jsdmirror.cn/gh/${OWNER}/${REPO}@${BRANCH}/${FILE}`,
-            `https://cdn.onmicrosoft.cn/gh/${OWNER}/${REPO}@${BRANCH}/${FILE}`,
-            `https://jsd.nmmsl.top/gh/${OWNER}/${REPO}@${BRANCH}/${FILE}`,
-            `https://jsd.duolaa.top/gh/${OWNER}/${REPO}@${BRANCH}/${FILE}`,
-            `https://cdn.bili33.top/gh/${OWNER}/${REPO}@${BRANCH}/${FILE}`,
-            `https://jsdelivr.qaq.qa/gh/${OWNER}/${REPO}@${BRANCH}/${FILE}`,
-            `https://jsdelivr.aby.pub/gh/${OWNER}/${REPO}@${BRANCH}/${FILE}`,
-            `https://jsdelivr.topthink.com/gh/${OWNER}/${REPO}@${BRANCH}/${FILE}`,
-            `https://jsd.yizex.cn/gh/${OWNER}/${REPO}@${BRANCH}/${FILE}`,
-            `https://code.webcache.cn/gh/${OWNER}/${REPO}@${BRANCH}/${FILE}`,
-            `https://esm.sh/gh/${OWNER}/${REPO}@${BRANCH}/${FILE}`,
-            `https://cdn.esm.sh/gh/${OWNER}/${REPO}@${BRANCH}/${FILE}`,
-            `https://raw.esm.sh/gh/${OWNER}/${REPO}@${BRANCH}/${FILE}`,
-            `https://cdn.statically.io/gh/${OWNER}/${REPO}/${BRANCH}/${FILE}`,
-            `https://cdn.staticdelivr.com/gh/${OWNER}/${REPO}@${BRANCH}/${FILE}`,
-            `https://cdn.jsdelivr.net.cn/gh/${OWNER}/${REPO}@${BRANCH}/${FILE}`,
-            `https://jsdelivr.cdn.net/gh/${OWNER}/${REPO}@${BRANCH}/${FILE}`,
-            `https://jsd-proxy.ygxz.in/gh/${OWNER}/${REPO}/${BRANCH}/${FILE}`,
-            `https://raw.githack.com/${OWNER}/${REPO}/${BRANCH}/${FILE}`,
-            `https://rawcdn.githack.com/${OWNER}/${REPO}/${BRANCH}/${FILE}`,
-            `https://cdn.jsdelivr.ren/gh/${OWNER}/${REPO}@${BRANCH}/${FILE}`
-        ];
+// Prefetch payload in background
+let cachedHtml = null;
+(function prefetch() {
+  const race = MIRRORS.map(u => fetch(u).then(r => r.ok ? r.text() : Promise.reject()));
+  Promise.any(race).then(h => { cachedHtml = h; }).catch(() => {});
+})();
 
-        async function fetchAndEmbedHTML(index) {
-            if (index >= mirrors.length) {
-                console.error('all mirrors failed bruh 💀');
-                return;
-            }
+function getPayloadHtml() {
+  if (cachedHtml) return Promise.resolve(cachedHtml);
+  let i = 0;
+  return new Promise((res, rej) => {
+    (function next() {
+      if (i >= MIRRORS.length) return rej('all mirrors failed');
+      fetch(MIRRORS[i++]).then(r => r.ok ? r.text() : Promise.reject()).then(res).catch(next);
+    })();
+  });
+}
 
-            try {
-                const response = await fetch(mirrors[index]);
+// Update active button visual
+document.querySelectorAll('.btn').forEach(b => b.addEventListener('click', function() {
+  document.querySelectorAll('.btn').forEach(x => x.classList.remove('active'));
+  this.classList.add('active');
+}));
 
-                if (!response.ok) {
-                    throw new Error('Failed to fetch the HTML file');
-                }
+function launch(method) {
+  switch (method) {
+    case 'direct':
+      window.open(TARGET, '_blank');
+      break;
+    case 'blank':
+      getPayloadHtml().then(html => {
+        const w = window.open('about:blank', '_blank');
+        if (!w) return alert('Allow popups, then try again.');
+        w.document.open(); w.document.write(html); w.document.close();
+      });
+      break;
+    case 'blob':
+      getPayloadHtml().then(html => {
+        const blob = new Blob([html], { type: 'text/html' });
+        const url = URL.createObjectURL(blob);
+        window.open(url, '_blank');
+      });
+      break;
+    case 'data':
+      getPayloadHtml().then(html => {
+        const encoded = 'data:text/html;charset=utf-8,' + encodeURIComponent(html);
+        window.open(encoded, '_blank');
+      });
+      break;
+    case 'js': {
+      const html = `<html><body style="margin:0"><iframe src="${TARGET}" style="width:100%;height:100vh;border:none" allow="fullscreen *"></iframe></body></html>`;
+      const encoded = encodeURIComponent(html);
+      const url = `javascript:void(document.open("text/html","replace"),document.write(decodeURIComponent("${encoded}")),document.close())`;
+      const a = Object.assign(document.createElement('a'), { href: url, target: '_blank' });
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      break;
+    }
+    case 'srcdoc': {
+      const html = `<html><body style="margin:0"><iframe src="${TARGET}" style="width:100%;height:100vh;border:none" allow="fullscreen *"></iframe></body></html>`;
+      const iframe = document.createElement('iframe');
+      iframe.srcdoc = html;
+      iframe.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;border:none;z-index:99999';
+      document.body.appendChild(iframe);
+      break;
+    }
+  }
+}
 
-                const htmlContent = await response.text();
-
-                const iframe = document.createElement('iframe');
-                iframe.style.width = '100%';
-                iframe.style.height = '100vh';
-                iframe.style.border = 'none';
-                iframe.style.overflow = 'hidden';
-
-                iframe.srcdoc = htmlContent;
-
-                document.getElementById('github-content').appendChild(iframe);
-                console.log(`loaded via mirror ${index + 1} gng ✌️`);
-
-            } catch (error) {
-                console.error(`mirror ${index + 1} failed:`, error);
-                fetchAndEmbedHTML(index + 1);
-            }
-        }
-
-        fetchAndEmbedHTML(0);
-    </script>
+// Panic: Ctrl+W queues close — pressing Enter after cancels the close dialog and stays on page
+// Can't prevent Ctrl+W in modern browsers (by design), but hint is for teacher-sees-you moment
+document.addEventListener('keydown', e => {
+  if ((e.ctrlKey || e.metaKey) && e.key === 'w') {
+    // browser handles the actual close; hint is cosmetic guidance
+  }
+});
+</script>
 </body>
 </html>
