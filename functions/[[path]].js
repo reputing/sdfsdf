@@ -31,8 +31,13 @@ export async function onRequest(ctx) {
     return ctx.env.ASSETS.fetch(ctx.request);
   }
 
-  // Static assets (loader.svg, etc.) served from Pages
+  // Static assets served from Pages (our pre-rewritten mirror + local files)
   if (url.pathname === "/loader.svg" || url.pathname === "/payload.html") {
+    return ctx.env.ASSETS.fetch(ctx.request);
+  }
+
+  // Serve pre-rewritten Next.js static assets from Pages instead of proxying
+  if (url.pathname.startsWith("/_next/static/")) {
     return ctx.env.ASSETS.fetch(ctx.request);
   }
 
