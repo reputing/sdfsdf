@@ -36,9 +36,12 @@ export async function onRequest(ctx) {
     return ctx.env.ASSETS.fetch(ctx.request);
   }
 
-  // Serve pre-rewritten Next.js static assets from Pages instead of proxying
+  // Serve pre-rewritten Next.js static assets from Pages if we have them,
+  // otherwise fall through to the proxy (which rewrites on-the-fly)
   if (url.pathname.startsWith("/_next/static/")) {
-    return ctx.env.ASSETS.fetch(ctx.request);
+    const asset = await ctx.env.ASSETS.fetch(ctx.request);
+    if (asset.status !== 404) return asset;
+    // not in our mirror — fall through to proxy below
   }
 
   // Everything else → proxy to b.cupcake.gg
