@@ -45,19 +45,28 @@ export async function onRequest(ctx) {
   }
 
   // Everything else → proxy to b.cupcake.gg
+  const proxyHeaders = new Headers(ctx.request.headers);
+  proxyHeaders.set("host", "b.cupcake.gg");
+  proxyHeaders.delete("cf-connecting-ip");
+  proxyHeaders.delete("cf-ipcountry");
+  proxyHeaders.delete("cf-ray");
+  proxyHeaders.delete("cf-visitor");
+  proxyHeaders.delete("x-forwarded-for");
+
+  // WebSocket upgrade — tunnel directly, Cloudflare handles the socket bridging
+  if (ctx.request.headers.get("upgrade") === "websocket") {
+    const wsTarget = new URL(url.pathname + url.search, UPSTREAM);
+    wsTarget.protocol = "wss:";
+    return fetch(wsTarget.toString(), {
+      headers: proxyHeaders,
+      method: "GET",
+    });
+  }
+
   const target = new URL(url.pathname + url.search, UPSTREAM);
   const req = new Request(target.toString(), {
     method: ctx.request.method,
-    headers: (() => {
-      const h = new Headers(ctx.request.headers);
-      h.set("host", "b.cupcake.gg");
-      h.delete("cf-connecting-ip");
-      h.delete("cf-ipcountry");
-      h.delete("cf-ray");
-      h.delete("cf-visitor");
-      h.delete("x-forwarded-for");
-      return h;
-    })(),
+    headers: proxyHeaders,
     body: ["GET", "HEAD"].includes(ctx.request.method) ? undefined : ctx.request.body,
     redirect: "follow",
   });
